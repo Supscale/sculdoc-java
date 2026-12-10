@@ -17,6 +17,7 @@ import com.sculdoc.client.generated.model.SignEnvelope;
 import com.sculdoc.client.generated.model.SignEnvelopeCreate;
 import com.sculdoc.client.generated.model.SignEnvelopeDetail;
 import com.sculdoc.client.generated.model.SignEnvelopePlaced;
+import com.sculdoc.client.generated.model.SignEnvelopeUpdate;
 import com.sculdoc.client.generated.model.SignEnvelopeStatus;
 import com.sculdoc.client.generated.model.SignFieldsUpdate;
 import com.sculdoc.client.generated.model.SignGuide;
@@ -178,6 +179,18 @@ public final class Sign {
 	 */
 	public SignEnvelope send(String id) {
 		return call(() -> new SignApi(apiClient).sendSignEnvelope(id));
+	}
+
+	/**
+	 * Changes a draft before it is sent: its terms and, when given, the whole list of its recipients (a recipient
+	 * kept by its id keeps its fields). A sent envelope never changes ({@code sign.not_draft}).
+	 *
+	 * @param id id of the envelope
+	 * @param body the terms changed; the others stay as they are
+	 * @return the envelope and its fields
+	 */
+	public SignEnvelopePlaced update(String id, SignEnvelopeUpdate body) {
+		return call(() -> new SignApi(apiClient).updateSignEnvelope(id, body));
 	}
 
 	/**
@@ -365,8 +378,9 @@ public final class Sign {
 	 * A PDF of an envelope.
 	 *
 	 * @param id id of the envelope
-	 * @param version {@code final} (sealed, evidence file attached) once completed, {@code prepared} (the document the
-	 *     recipients sign: page of signatures added, anchors masked) or {@code original}
+	 * @param version {@code final} (sealed, evidence file attached) once completed, {@code current} (as it stands, with
+	 *     the signatures applied so far), {@code prepared} (the document the recipients sign: page of signatures added,
+	 *     anchors masked) or {@code original}
 	 * @return the PDF
 	 */
 	public byte[] document(String id, String version) {

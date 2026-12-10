@@ -31,6 +31,7 @@ import com.sculdoc.client.generated.model.SignEnvelopeCreate;
 import com.sculdoc.client.generated.model.SignEnvelopeDetail;
 import com.sculdoc.client.generated.model.SignEnvelopePlaced;
 import com.sculdoc.client.generated.model.SignEnvelopeStatus;
+import com.sculdoc.client.generated.model.SignEnvelopeUpdate;
 import com.sculdoc.client.generated.model.SignFieldsUpdate;
 import com.sculdoc.client.generated.model.SignOverview;
 import com.sculdoc.client.generated.model.SignRecipientUrl;
@@ -896,10 +897,10 @@ public class SignApi {
   }
 
   /**
-   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
    * 
    * @param id  (required)
-   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)
+   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)
    * @return File
    * @throws ApiException if fails to make API call
    */
@@ -908,10 +909,10 @@ public class SignApi {
   }
 
   /**
-   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
    * 
    * @param id  (required)
-   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)
+   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)
    * @param headers Optional headers to include in the request
    * @return File
    * @throws ApiException if fails to make API call
@@ -922,10 +923,10 @@ public class SignApi {
   }
 
   /**
-   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
    * 
    * @param id  (required)
-   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)
+   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)
    * @return ApiResponse&lt;File&gt;
    * @throws ApiException if fails to make API call
    */
@@ -934,10 +935,10 @@ public class SignApi {
   }
 
   /**
-   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), or the final one (sealed, evidence file attached) once completed
+   * The original PDF, the one sent for signature (prepared: page of signatures, anchors masked), the current one (with the signatures applied so far), or the final one (sealed, evidence file attached) once completed
    * 
    * @param id  (required)
-   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared) (optional, default to final)
+   * @param version &#x60;prepared&#x60;: the document the recipients sign (the original itself when it was not prepared); &#x60;current&#x60;: the document as it stands, with the signatures applied so far (the final document once completed, the document to sign before any signature), as the recipients see it (optional, default to final)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;File&gt;
    * @throws ApiException if fails to make API call
@@ -2340,6 +2341,138 @@ public class SignApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Change a draft envelope before it is sent
+   * The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+   * @param id  (required)
+   * @param signEnvelopeUpdate  (required)
+   * @return SignEnvelopePlaced
+   * @throws ApiException if fails to make API call
+   */
+  public SignEnvelopePlaced updateSignEnvelope(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SignEnvelopeUpdate signEnvelopeUpdate) throws ApiException {
+    return updateSignEnvelope(id, signEnvelopeUpdate, null);
+  }
+
+  /**
+   * Change a draft envelope before it is sent
+   * The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+   * @param id  (required)
+   * @param signEnvelopeUpdate  (required)
+   * @param headers Optional headers to include in the request
+   * @return SignEnvelopePlaced
+   * @throws ApiException if fails to make API call
+   */
+  public SignEnvelopePlaced updateSignEnvelope(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SignEnvelopeUpdate signEnvelopeUpdate, Map<String, String> headers) throws ApiException {
+    ApiResponse<SignEnvelopePlaced> localVarResponse = updateSignEnvelopeWithHttpInfo(id, signEnvelopeUpdate, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Change a draft envelope before it is sent
+   * The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+   * @param id  (required)
+   * @param signEnvelopeUpdate  (required)
+   * @return ApiResponse&lt;SignEnvelopePlaced&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SignEnvelopePlaced> updateSignEnvelopeWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SignEnvelopeUpdate signEnvelopeUpdate) throws ApiException {
+    return updateSignEnvelopeWithHttpInfo(id, signEnvelopeUpdate, null);
+  }
+
+  /**
+   * Change a draft envelope before it is sent
+   * The terms of a draft: title, message, order, language, expiry, reminders, type of document, evidence only, and the recipients with their verifications (the whole list when given: a recipient kept by its &#x60;id&#x60; keeps its fields, a missing one is removed with them). The document stays the one of the draft. Same checks as the creation (422 &#x60;sign.recipients&#x60;, &#x60;sign.phone_required&#x60;, &#x60;sign.level_below_minimum&#x60;…); a sent envelope never changes (409 &#x60;sign.not_draft&#x60;): cancel it and make it again.
+   * @param id  (required)
+   * @param signEnvelopeUpdate  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;SignEnvelopePlaced&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<SignEnvelopePlaced> updateSignEnvelopeWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SignEnvelopeUpdate signEnvelopeUpdate, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = updateSignEnvelopeRequestBuilder(id, signEnvelopeUpdate, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("updateSignEnvelope", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<SignEnvelopePlaced>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        SignEnvelopePlaced responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<SignEnvelopePlaced>() {});
+        
+
+        return new ApiResponse<SignEnvelopePlaced>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder updateSignEnvelopeRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull SignEnvelopeUpdate signEnvelopeUpdate, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling updateSignEnvelope");
+    }
+    // verify the required parameter 'signEnvelopeUpdate' is set
+    if (signEnvelopeUpdate == null) {
+      throw new ApiException(400, "Missing the required parameter 'signEnvelopeUpdate' when calling updateSignEnvelope");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/sign/envelopes/{id}"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(signEnvelopeUpdate);
+      localVarRequestBuilder.method("PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

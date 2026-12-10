@@ -58,6 +58,8 @@ public class SignEvent {
   public enum TypeEnum {
     ENVELOPE_CREATED(String.valueOf("envelope.created")),
     
+    ENVELOPE_UPDATED(String.valueOf("envelope.updated")),
+    
     ENVELOPE_SENT(String.valueOf("envelope.sent")),
     
     RECIPIENT_NOTIFIED(String.valueOf("recipient.notified")),

@@ -12,6 +12,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sculdoc.client.FakeApi.Answer;
 import com.sculdoc.client.generated.model.SignEnvelopeCreate;
 import com.sculdoc.client.generated.model.SignEnvelopePlaced;
+import com.sculdoc.client.generated.model.SignEnvelopeUpdate;
+import com.sculdoc.client.generated.model.SignRecipientUpdate;
 import com.sculdoc.client.generated.model.SignEnvelopeStatus;
 import com.sculdoc.client.generated.model.SignPreset;
 import com.sculdoc.client.generated.model.SignRecipientInput;
@@ -193,6 +195,18 @@ class SignTest {
 		assertEquals(List.of("application/json"), r.headers().get("Content-type"));
 		assertEquals(JSON.readTree("{\"envelopeId\":\"env_1\",\"sha256\":\"" + "a".repeat(64) + "\"}"),
 				JSON.readTree(r.body()));
+	}
+
+	@Test
+	void changesADraftBeforeItIsSent() throws Exception {
+		api.on("PATCH /v1/sign/envelopes/env_1", Answer.json(200, ENVELOPE));
+		client.sign().update("env_1", new SignEnvelopeUpdate().title("Devis v2")
+				.addRecipientsItem(new SignRecipientUpdate().id("rcp_1").name("Ada").email("ada@example.com")));
+		FakeApi.Received r = api.received.get(0);
+		assertEquals("PATCH", r.method());
+		assertEquals("/v1/sign/envelopes/env_1", r.path());
+		assertEquals("Devis v2", JSON.readTree(r.body()).get("title").asText());
+		assertEquals("rcp_1", JSON.readTree(r.body()).get("recipients").get(0).get("id").asText());
 	}
 
 	@Test
