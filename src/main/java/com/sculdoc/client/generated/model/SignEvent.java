@@ -78,6 +78,10 @@ public class SignEvent {
     
     RECIPIENT_OTP_UNBLOCKED(String.valueOf("recipient.otp_unblocked")),
     
+    RECIPIENT_IDENTITY_STARTED(String.valueOf("recipient.identity_started")),
+    
+    RECIPIENT_IDENTITY_CHECKED(String.valueOf("recipient.identity_checked")),
+    
     RECIPIENT_SIGNATURE_CAPTURED(String.valueOf("recipient.signature_captured")),
     
     RECIPIENT_SIGNED(String.valueOf("recipient.signed")),

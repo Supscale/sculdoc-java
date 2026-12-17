@@ -28,6 +28,7 @@ import com.sculdoc.client.generated.model.SignLevel;
 import com.sculdoc.client.generated.model.SignPhoneSource;
 import com.sculdoc.client.generated.model.SignRecipientAppearance;
 import com.sculdoc.client.generated.model.SignRecipientAttestation;
+import com.sculdoc.client.generated.model.SignRecipientIdentity;
 import com.sculdoc.client.generated.model.SignRecipientStatus;
 import com.sculdoc.client.generated.model.SignRole;
 import com.sculdoc.client.generated.model.SignVerificationKind;
@@ -62,6 +63,7 @@ import com.sculdoc.client.generated.ApiClient;
   SignRecipient.JSON_PROPERTY_DECLINE_REASON,
   SignRecipient.JSON_PROPERTY_IDENTIFICATION,
   SignRecipient.JSON_PROPERTY_OTP_BLOCKED,
+  SignRecipient.JSON_PROPERTY_IDENTITY,
   SignRecipient.JSON_PROPERTY_ATTESTATION,
   SignRecipient.JSON_PROPERTY_APPEARANCE,
   SignRecipient.JSON_PROPERTY_REASSIGNED_AT,
@@ -144,6 +146,10 @@ public class SignRecipient {
   public static final String JSON_PROPERTY_OTP_BLOCKED = "otpBlocked";
   @jakarta.annotation.Nonnull
   private Boolean otpBlocked;
+
+  public static final String JSON_PROPERTY_IDENTITY = "identity";
+  @jakarta.annotation.Nullable
+  private SignRecipientIdentity identity;
 
   public static final String JSON_PROPERTY_ATTESTATION = "attestation";
   @jakarta.annotation.Nullable
@@ -628,6 +634,30 @@ public class SignRecipient {
   }
 
 
+  public SignRecipient identity(@jakarta.annotation.Nullable SignRecipientIdentity identity) {
+    this.identity = identity;
+    return this;
+  }
+
+  /**
+   * Get identity
+   * @return identity
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_IDENTITY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public SignRecipientIdentity getIdentity() {
+    return identity;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_IDENTITY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setIdentity(@jakarta.annotation.Nullable SignRecipientIdentity identity) {
+    this.identity = identity;
+  }
+
+
   public SignRecipient attestation(@jakarta.annotation.Nullable SignRecipientAttestation attestation) {
     this.attestation = attestation;
     return this;
@@ -755,6 +785,7 @@ public class SignRecipient {
         Objects.equals(this.declineReason, signRecipient.declineReason) &&
         Objects.equals(this.identification, signRecipient.identification) &&
         Objects.equals(this.otpBlocked, signRecipient.otpBlocked) &&
+        Objects.equals(this.identity, signRecipient.identity) &&
         Objects.equals(this.attestation, signRecipient.attestation) &&
         Objects.equals(this.appearance, signRecipient.appearance) &&
         Objects.equals(this.reassignedAt, signRecipient.reassignedAt) &&
@@ -763,7 +794,7 @@ public class SignRecipient {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, key, name, email, phone, role, routingOrder, level, verifications, phoneSource, status, sentAt, viewedAt, consentedAt, signedAt, declinedAt, declineReason, identification, otpBlocked, attestation, appearance, reassignedAt, nextReminderAt);
+    return Objects.hash(id, key, name, email, phone, role, routingOrder, level, verifications, phoneSource, status, sentAt, viewedAt, consentedAt, signedAt, declinedAt, declineReason, identification, otpBlocked, identity, attestation, appearance, reassignedAt, nextReminderAt);
   }
 
   @Override
@@ -789,6 +820,7 @@ public class SignRecipient {
     sb.append("    declineReason: ").append(toIndentedString(declineReason)).append("\n");
     sb.append("    identification: ").append(toIndentedString(identification)).append("\n");
     sb.append("    otpBlocked: ").append(toIndentedString(otpBlocked)).append("\n");
+    sb.append("    identity: ").append(toIndentedString(identity)).append("\n");
     sb.append("    attestation: ").append(toIndentedString(attestation)).append("\n");
     sb.append("    appearance: ").append(toIndentedString(appearance)).append("\n");
     sb.append("    reassignedAt: ").append(toIndentedString(reassignedAt)).append("\n");
@@ -936,6 +968,11 @@ public class SignRecipient {
     // add `otpBlocked` to the URL query string
     if (getOtpBlocked() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sotpBlocked%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getOtpBlocked()))));
+    }
+
+    // add `identity` to the URL query string
+    if (getIdentity() != null) {
+      joiner.add(getIdentity().toUrlQueryString(prefix + "identity" + suffix));
     }
 
     // add `attestation` to the URL query string

@@ -44,7 +44,8 @@ import com.sculdoc.client.generated.ApiClient;
   SignPlacement.JSON_PROPERTY_ANCHORS,
   SignPlacement.JSON_PROPERTY_WARNINGS,
   SignPlacement.JSON_PROPERTY_HIDE_ANCHORS,
-  SignPlacement.JSON_PROPERTY_SIGNATURE_PAGE
+  SignPlacement.JSON_PROPERTY_SIGNATURE_PAGE,
+  SignPlacement.JSON_PROPERTY_INVISIBLE_SIGNATURES
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class SignPlacement {
@@ -108,6 +109,10 @@ public class SignPlacement {
   public static final String JSON_PROPERTY_SIGNATURE_PAGE = "signaturePage";
   @jakarta.annotation.Nonnull
   private SignaturePageEnum signaturePage;
+
+  public static final String JSON_PROPERTY_INVISIBLE_SIGNATURES = "invisibleSignatures";
+  @jakarta.annotation.Nonnull
+  private Boolean invisibleSignatures;
 
   public SignPlacement() { 
   }
@@ -288,6 +293,30 @@ public class SignPlacement {
   }
 
 
+  public SignPlacement invisibleSignatures(@jakarta.annotation.Nonnull Boolean invisibleSignatures) {
+    this.invisibleSignatures = invisibleSignatures;
+    return this;
+  }
+
+  /**
+   * The document declares PDF/UA (or was rendered in the &#x60;accessible&#x60; profile): it is signed without visible marks, to keep it accessible; the fields placed are not drawn, the signatures are listed on the page of signatures and in the verification
+   * @return invisibleSignatures
+   */
+  @jakarta.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_INVISIBLE_SIGNATURES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public Boolean getInvisibleSignatures() {
+    return invisibleSignatures;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INVISIBLE_SIGNATURES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setInvisibleSignatures(@jakarta.annotation.Nonnull Boolean invisibleSignatures) {
+    this.invisibleSignatures = invisibleSignatures;
+  }
+
+
   /**
    * Return true if this SignPlacement object is equal to o.
    */
@@ -305,12 +334,13 @@ public class SignPlacement {
         Objects.equals(this.anchors, signPlacement.anchors) &&
         Objects.equals(this.warnings, signPlacement.warnings) &&
         Objects.equals(this.hideAnchors, signPlacement.hideAnchors) &&
-        Objects.equals(this.signaturePage, signPlacement.signaturePage);
+        Objects.equals(this.signaturePage, signPlacement.signaturePage) &&
+        Objects.equals(this.invisibleSignatures, signPlacement.invisibleSignatures);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(pageSizes, pdfFields, anchors, warnings, hideAnchors, signaturePage);
+    return Objects.hash(pageSizes, pdfFields, anchors, warnings, hideAnchors, signaturePage, invisibleSignatures);
   }
 
   @Override
@@ -323,6 +353,7 @@ public class SignPlacement {
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("    hideAnchors: ").append(toIndentedString(hideAnchors)).append("\n");
     sb.append("    signaturePage: ").append(toIndentedString(signaturePage)).append("\n");
+    sb.append("    invisibleSignatures: ").append(toIndentedString(invisibleSignatures)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -415,6 +446,11 @@ public class SignPlacement {
     // add `signaturePage` to the URL query string
     if (getSignaturePage() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%ssignaturePage%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSignaturePage()))));
+    }
+
+    // add `invisibleSignatures` to the URL query string
+    if (getInvisibleSignatures() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinvisibleSignatures%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInvisibleSignatures()))));
     }
 
     return joiner.toString();

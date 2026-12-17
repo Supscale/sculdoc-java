@@ -38,12 +38,14 @@ import com.sculdoc.client.generated.ApiClient;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class ImportOptionsLlm {
   /**
-   * Gets or Sets model
+   * The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)
    */
   public enum ModelEnum {
     SONNET(String.valueOf("sonnet")),
     
-    HAIKU(String.valueOf("haiku"));
+    HAIKU(String.valueOf("haiku")),
+    
+    OPUS(String.valueOf("opus"));
 
     private String value;
 
@@ -85,7 +87,7 @@ public class ImportOptionsLlm {
   }
 
   /**
-   * Get model
+   * The model of the organization when the import was asked (&#x60;opus&#x60;: with its own provider)
    * @return model
    */
   @jakarta.annotation.Nonnull

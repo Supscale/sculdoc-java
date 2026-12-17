@@ -40,6 +40,7 @@ import com.sculdoc.client.generated.ApiClient;
   SignVerifiedSignature.JSON_PROPERTY_TRUSTED,
   SignVerifiedSignature.JSON_PROPERTY_PERMITTED,
   SignVerifiedSignature.JSON_PROPERTY_KIND,
+  SignVerifiedSignature.JSON_PROPERTY_SIGNED_WITH,
   SignVerifiedSignature.JSON_PROPERTY_FIELD,
   SignVerifiedSignature.JSON_PROPERTY_NAME,
   SignVerifiedSignature.JSON_PROPERTY_EMAIL,
@@ -70,7 +71,7 @@ public class SignVerifiedSignature {
   private Boolean permitted;
 
   /**
-   * &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
+   * &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
    */
   public enum KindEnum {
     RECIPIENT(String.valueOf("recipient")),
@@ -111,6 +112,45 @@ public class SignVerifiedSignature {
   public static final String JSON_PROPERTY_KIND = "kind";
   @jakarta.annotation.Nonnull
   private KindEnum kind;
+
+  /**
+   * For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds
+   */
+  public enum SignedWithEnum {
+    RECIPIENT(String.valueOf("recipient")),
+    
+    PLATFORM(String.valueOf("platform"));
+
+    private String value;
+
+    SignedWithEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static SignedWithEnum fromValue(String value) {
+      for (SignedWithEnum b : SignedWithEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return null;
+    }
+  }
+
+  public static final String JSON_PROPERTY_SIGNED_WITH = "signedWith";
+  @jakarta.annotation.Nullable
+  private SignedWithEnum signedWith;
 
   public static final String JSON_PROPERTY_FIELD = "field";
   @jakarta.annotation.Nonnull
@@ -257,7 +297,7 @@ public class SignVerifiedSignature {
   }
 
   /**
-   * &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
+   * &#x60;recipient&#x60;: a signature of a recipient, by a certificate of the Sculdoc Sign authority, or by the seal of the platform in their name on a revision we recorded for them; &#x60;seal&#x60;: a seal of the platform (or another trusted signature); &#x60;timestamp&#x60;: a document timestamp; &#x60;other&#x60;: a signature we do not vouch for
    * @return kind
    */
   @jakarta.annotation.Nonnull
@@ -272,6 +312,30 @@ public class SignVerifiedSignature {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setKind(@jakarta.annotation.Nonnull KindEnum kind) {
     this.kind = kind;
+  }
+
+
+  public SignVerifiedSignature signedWith(@jakarta.annotation.Nullable SignedWithEnum signedWith) {
+    this.signedWith = signedWith;
+    return this;
+  }
+
+  /**
+   * For a signature of a recipient: &#x60;recipient&#x60;, a certificate issued to them by the Sculdoc Sign authority (Advanced level, and every level of the envelopes sent before policy 1.2); &#x60;platform&#x60;, the certificate of the seal of the platform, applied in their name (Simple and Simple reinforced since policy 1.2). Null for the other kinds
+   * @return signedWith
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SIGNED_WITH, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public SignedWithEnum getSignedWith() {
+    return signedWith;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNED_WITH, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSignedWith(@jakarta.annotation.Nullable SignedWithEnum signedWith) {
+    this.signedWith = signedWith;
   }
 
 
@@ -532,6 +596,7 @@ public class SignVerifiedSignature {
         Objects.equals(this.trusted, signVerifiedSignature.trusted) &&
         Objects.equals(this.permitted, signVerifiedSignature.permitted) &&
         Objects.equals(this.kind, signVerifiedSignature.kind) &&
+        Objects.equals(this.signedWith, signVerifiedSignature.signedWith) &&
         Objects.equals(this.field, signVerifiedSignature.field) &&
         Objects.equals(this.name, signVerifiedSignature.name) &&
         Objects.equals(this.email, signVerifiedSignature.email) &&
@@ -546,7 +611,7 @@ public class SignVerifiedSignature {
 
   @Override
   public int hashCode() {
-    return Objects.hash(intact, valid, trusted, permitted, kind, field, name, email, timestamp, role, level, identification, envelopeId, certificate, recorded);
+    return Objects.hash(intact, valid, trusted, permitted, kind, signedWith, field, name, email, timestamp, role, level, identification, envelopeId, certificate, recorded);
   }
 
   @Override
@@ -558,6 +623,7 @@ public class SignVerifiedSignature {
     sb.append("    trusted: ").append(toIndentedString(trusted)).append("\n");
     sb.append("    permitted: ").append(toIndentedString(permitted)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    signedWith: ").append(toIndentedString(signedWith)).append("\n");
     sb.append("    field: ").append(toIndentedString(field)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    email: ").append(toIndentedString(email)).append("\n");
@@ -635,6 +701,11 @@ public class SignVerifiedSignature {
     // add `kind` to the URL query string
     if (getKind() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%skind%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getKind()))));
+    }
+
+    // add `signedWith` to the URL query string
+    if (getSignedWith() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%ssignedWith%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getSignedWith()))));
     }
 
     // add `field` to the URL query string

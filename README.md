@@ -69,14 +69,14 @@ The client is published on Maven Central, with its sources and Javadoc. Maven:
 <dependency>
 	<groupId>com.sculdoc</groupId>
 	<artifactId>sculdoc-client</artifactId>
-	<version>0.5.0</version>
+	<version>0.6.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("com.sculdoc:sculdoc-client:0.5.0")
+implementation("com.sculdoc:sculdoc-client:0.6.0")
 ```
 
 It requires Java 17 or later, and depends on `jackson-databind`, `jackson-datatype-jsr310` and
